@@ -1,46 +1,46 @@
 {
  "generated": "2026-12-27",
- "audited": "2026-12-27T01:10:19Z",
- "total": 1341,
+ "audited": "2026-12-27T01:16:06Z",
+ "total": 1335,
  "bySource": {
   "Ford": 360,
   "Stellantis": 604,
-  "Honda": 166,
+  "Honda": 160,
   "Lucid": 174,
   "Forvia": 37
  },
- "states": 21,
+ "states": 22,
  "employers": 5,
- "withPay": 146,
+ "withPay": 141,
  "entryLevel": 106,
  "specials": [
   {
    "name": "Quality",
-   "n": 346
+   "n": 342
   },
   {
    "name": "Manufacturing",
-   "n": 277
+   "n": 276
   },
   {
    "name": "Design & CAD",
-   "n": 173
+   "n": 177
   },
   {
    "name": "Vehicle Test",
-   "n": 166
+   "n": 165
   },
   {
    "name": "Supply Chain",
-   "n": 158
+   "n": 155
   },
   {
    "name": "Engineering",
-   "n": 125
+   "n": 123
   },
   {
    "name": "EV & Powertrain",
-   "n": 79
+   "n": 80
   },
   {
    "name": "Motorsport",
@@ -83,6 +83,11 @@
    "n": 52
   },
   {
+   "city": "Raymond",
+   "state": "OH",
+   "n": 38
+  },
+  {
    "city": "Southfield",
    "state": "MI",
    "n": 35
@@ -91,16 +96,6 @@
    "city": "Allen Park",
    "state": "MI",
    "n": 35
-  },
-  {
-   "city": "Raymond",
-   "state": "OH",
-   "n": 32
-  },
-  {
-   "city": "Lincoln",
-   "state": "AL",
-   "n": 30
   },
   {
    "city": "Kokomo",
@@ -113,14 +108,19 @@
    "n": 27
   },
   {
-   "city": "Marysville",
-   "state": "OH",
-   "n": 25
+   "city": "Lincoln",
+   "state": "AL",
+   "n": 24
   },
   {
    "city": "Chelsea",
    "state": "MI",
    "n": 24
+  },
+  {
+   "city": "Marysville",
+   "state": "OH",
+   "n": 23
   },
   {
    "city": "Phoenix",
@@ -155,7 +155,7 @@
   {
    "city": "Anna",
    "state": "OH",
-   "n": 14
+   "n": 13
   },
   {
    "city": "AUBURN HILLS HQ R&D",
@@ -190,11 +190,11 @@
   },
   {
    "state": "California",
-   "n": 182
+   "n": 181
   },
   {
    "state": "Ohio",
-   "n": 118
+   "n": 121
   },
   {
    "state": "Indiana",
@@ -209,16 +209,16 @@
    "n": 36
   },
   {
-   "state": "Alabama",
-   "n": 30
+   "state": "North Carolina",
+   "n": 27
   },
   {
-   "state": "North Carolina",
-   "n": 28
+   "state": "Alabama",
+   "n": 24
   },
   {
    "state": "Georgia",
-   "n": 8
+   "n": 6
   },
   {
    "state": "Illinois",
@@ -266,6 +266,10 @@
   },
   {
    "state": "Virginia",
+   "n": 1
+  },
+  {
+   "state": "South Carolina",
    "n": 1
   }
  ]
