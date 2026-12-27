@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Auto Atlas scraper.
 
-Pulls public, no-login job-board JSON from five employers and writes:
+Pulls public, no-login job-board JSON from six employers and writes:
   data/jobs.json   — normalized postings
   data/meta.json   — counts for the UI
 
@@ -11,6 +11,7 @@ Sources (all verified reachable without a key; see AUDIT.md):
   Honda      — Phenom widgets POST (careers.honda.com)
   Lucid      — Greenhouse boards API
   Forvia     — Phenom /api/apply/v2/jobs
+  Toyota     — Workday cxs API     (toyota.wd503.myworkdayjobs.com/toyota/tmna)
 """
 import datetime as dt
 import html
@@ -391,6 +392,59 @@ def fetch_lucid(log):
     return out
 
 
+def fetch_toyota(log):
+    url = "https://toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/tmna/jobs"
+    out, offset, total = [], 0, None
+    while True:
+        r = post(url, {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""})
+        j = r.json()
+        total = j.get("total", total) or total
+        ps = j.get("jobPostings") or []
+        if not ps:
+            break
+        for p in ps:
+            ep = p.get("externalPath", "")
+            rid = (p.get("bulletFields") or [""])[0]
+            out.append({
+                "raw_id": str(rid),
+                "title": p.get("title", ""),
+                "dept": "",
+                "locations": [p.get("locationsText", "")] if p.get("locationsText") else [],
+                "posted": "",
+                "url": "https://toyota.wd503.myworkdayjobs.com/TMNA" + ep,
+                "desc": "",
+                "ext": ep,
+            })
+        offset += len(ps)
+        if offset >= (total or 0) or offset > 2000:
+            break
+        time.sleep(0.8)
+    log(f"toyota: {len(out)} raw (total {total})")
+    return out
+
+
+def enrich_toyota(items, log):
+    """Workday list rows carry no description/location detail — one detail call per kept req."""
+    out = []
+    for i, it in enumerate(items):
+        try:
+            r = get("https://toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/tmna" + it.get("ext", ""), tries=2)
+            d = r.json().get("jobPostingInfo") or {}
+            it["desc"] = clean(d.get("jobDescription", ""))[:6000]
+            locs = [d.get("location") or ""] + list(d.get("additionalLocations") or [])
+            it["locations"] = [x for x in locs if x]
+            it["posted"] = (d.get("startDate") or "")[:10]
+            if d.get("externalUrl"):
+                it["url"] = d["externalUrl"]
+        except Exception:
+            pass
+        out.append(it)
+        if i % 10 == 0:
+            log(f"toyota details {i}/{len(items)}")
+        time.sleep(0.3)
+    return out
+
+
 def fetch_forvia(log):
     url = "https://jobs.faurecia.com/api/apply/v2/jobs?domain=faurecia.com&start={}&num=10"
     out, start, total = [], 0, None
@@ -427,6 +481,7 @@ SRC_META = {
     "Honda": {"employer": "American Honda Motor Co.", "prefix": "hnd"},
     "Lucid": {"employer": "Lucid Motors", "prefix": "luc"},
     "Forvia": {"employer": "Forvia (Faurecia)", "prefix": "for"},
+    "Toyota": {"employer": "Toyota Motor North America", "prefix": "tom"},
 }
 
 
@@ -513,8 +568,10 @@ def main():
 
     reuse = "--reuse-raw" in sys.argv
     if reuse:
-        raw = {k: json.loads((DATA / "raw" / f"{k.lower()}.json").read_text())
-               for k in ("Ford", "Stellantis", "Honda", "Lucid", "Forvia")}
+        raw = {}
+        for k in ("Ford", "Stellantis", "Honda", "Lucid", "Forvia", "Toyota"):
+            fp = DATA / "raw" / f"{k.lower()}.json"
+            raw[k] = json.loads(fp.read_text()) if fp.exists() else []
         log("reusing data/raw/*.json")
     else:
         raw = {}
@@ -523,8 +580,9 @@ def main():
         raw["Honda"] = fetch_honda(log)
         raw["Lucid"] = fetch_lucid(log)
         raw["Forvia"] = fetch_forvia(log)
+        raw["Toyota"] = fetch_toyota(log)
 
-        # Ford list rows carry no description; fetch details only for the ones worth keeping.
+        # Workday/Eightfold list rows carry no description; fetch details only for the ones worth keeping.
         ford_keep = []
         for it in raw["Ford"]:
             t = clean(it.get("title", ""))
@@ -533,6 +591,14 @@ def main():
                 ford_keep.append(it)
         log(f"ford: {len(ford_keep)} pass title filter → fetching details")
         raw["Ford"] = fetch_ford_details(ford_keep, log)
+
+        toyota_keep = []
+        for it in raw["Toyota"]:
+            t = clean(it.get("title", ""))
+            if RELEVANT.search(t) and not EXCLUDE.search(t):
+                toyota_keep.append(it)
+        log(f"toyota: {len(toyota_keep)} pass title filter → fetching details")
+        raw["Toyota"] = enrich_toyota(toyota_keep, log)
 
         # save raw for audit / debugging
         (DATA / "raw").mkdir(exist_ok=True)

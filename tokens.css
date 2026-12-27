@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    QUIET KIT — design tokens  (v1.0)
-   Material: "graphite & violet" — one accent, ink at alpha steps.
+   Material: "graphite & ember" — one accent, ink at alpha steps. Site override: orange (see app notes).
    RULES (enforced, not aspirational):
      1. One accent (--pick) on ≤3 things per screen.
      2. Everything else is the ink ramp or white/black alpha steps.
@@ -41,13 +41,13 @@
   --wash-3: rgba(255,255,255,.095);
 
   /* accent + semantics */
-  --pick:     #a78bfa;   --pick-rgb: 167, 139, 250;
-  --pick-ink: #0e0a1c;
+  --pick:     #fb923c;   --pick-rgb: 251, 146, 60;
+  --pick-ink: #1a1004;
   --up:       #3fcf8f;   --up-rgb: 63, 207, 143;
   --down:     #ff6b63;   --down-rgb: 255, 107, 99;
   --warn:     #f08c4b;   --warn-rgb: 240, 140, 75;
   --info:     #6ecbe8;   --info-rgb: 110, 203, 232;
-  --violet:   #b49bff;
+  --violet:   #fdba74;   /* legacy alias — accent is orange now */
 
   /* elevation: ring + shadow, never blur-only */
   --shadow-1: 0 0 0 1px rgba(255,255,255,.06);
@@ -114,13 +114,13 @@
   --wash-2: rgba(20,20,22,.055);
   --wash-3: rgba(20,20,22,.085);
 
-  --pick:     #6b4fd8;   --pick-rgb: 107, 79, 216;
+  --pick:     #c2410c;   --pick-rgb: 194, 65, 12;
   --pick-ink: #ffffff;
   --up:       #0d8057;   --up-rgb: 13, 128, 87;
   --down:     #c93a2e;   --down-rgb: 201, 58, 46;
   --warn:     #a35f0a;   --warn-rgb: 163, 95, 10;
   --info:     #0c7898;   --info-rgb: 12, 120, 152;
-  --violet:   #6d4fd8;
+  --violet:   #c2410c;   /* legacy alias — accent is orange now */
 
   --shadow-1: 0 0 0 1px rgba(20,20,22,.06), 0 1px 2px rgba(20,20,22,.04);
   --shadow-2: 0 0 0 1px rgba(20,20,22,.06), 0 1px 2px rgba(20,20,22,.05), 0 10px 26px rgba(20,20,22,.08);

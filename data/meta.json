@@ -1,34 +1,35 @@
 {
  "generated": "2026-12-27",
- "audited": "2026-12-27T01:16:06Z",
- "total": 1335,
+ "audited": "2026-12-27T01:22:21Z",
+ "total": 1379,
  "bySource": {
   "Ford": 360,
   "Stellantis": 604,
-  "Honda": 160,
+  "Honda": 163,
   "Lucid": 174,
-  "Forvia": 37
+  "Forvia": 37,
+  "Toyota": 41
  },
  "states": 22,
- "employers": 5,
+ "employers": 6,
  "withPay": 141,
  "entryLevel": 106,
  "specials": [
   {
    "name": "Quality",
-   "n": 342
+   "n": 343
   },
   {
    "name": "Manufacturing",
-   "n": 276
+   "n": 284
   },
   {
    "name": "Design & CAD",
-   "n": 177
+   "n": 179
   },
   {
    "name": "Vehicle Test",
-   "n": 165
+   "n": 166
   },
   {
    "name": "Supply Chain",
@@ -36,11 +37,11 @@
   },
   {
    "name": "Engineering",
-   "n": 123
+   "n": 149
   },
   {
    "name": "EV & Powertrain",
-   "n": 80
+   "n": 86
   },
   {
    "name": "Motorsport",
@@ -54,7 +55,7 @@
   },
   {
    "name": "Relocation",
-   "n": 32
+   "n": 34
   },
   {
    "name": "New-grad program",
@@ -83,11 +84,6 @@
    "n": 52
   },
   {
-   "city": "Raymond",
-   "state": "OH",
-   "n": 38
-  },
-  {
    "city": "Southfield",
    "state": "MI",
    "n": 35
@@ -96,6 +92,11 @@
    "city": "Allen Park",
    "state": "MI",
    "n": 35
+  },
+  {
+   "city": "Raymond",
+   "state": "OH",
+   "n": 32
   },
   {
    "city": "Kokomo",
@@ -108,19 +109,19 @@
    "n": 27
   },
   {
+   "city": "Marysville",
+   "state": "OH",
+   "n": 25
+  },
+  {
    "city": "Lincoln",
    "state": "AL",
-   "n": 24
+   "n": 25
   },
   {
    "city": "Chelsea",
    "state": "MI",
    "n": 24
-  },
-  {
-   "city": "Marysville",
-   "state": "OH",
-   "n": 23
   },
   {
    "city": "Phoenix",
@@ -133,13 +134,13 @@
    "n": 20
   },
   {
-   "city": "Detroit",
-   "state": "MI",
-   "n": 17
-  },
-  {
    "city": "Greensboro",
    "state": "NC",
+   "n": 18
+  },
+  {
+   "city": "Detroit",
+   "state": "MI",
    "n": 17
   },
   {
@@ -148,14 +149,19 @@
    "n": 17
   },
   {
-   "city": "Casa Grande",
-   "state": "AZ",
-   "n": 16
+   "city": "Plano",
+   "state": "TX",
+   "n": 17
   },
   {
    "city": "Anna",
    "state": "OH",
-   "n": 13
+   "n": 16
+  },
+  {
+   "city": "Casa Grande",
+   "state": "AZ",
+   "n": 16
   },
   {
    "city": "AUBURN HILLS HQ R&D",
@@ -176,25 +182,20 @@
    "city": "Marshall",
    "state": "MI",
    "n": 11
-  },
-  {
-   "city": "Glendale",
-   "state": "KY",
-   "n": 10
   }
  ],
  "stateCounts": [
   {
    "state": "Michigan",
-   "n": 827
+   "n": 836
   },
   {
    "state": "California",
-   "n": 181
+   "n": 183
   },
   {
    "state": "Ohio",
-   "n": 121
+   "n": 118
   },
   {
    "state": "Indiana",
@@ -206,26 +207,30 @@
   },
   {
    "state": "Kentucky",
-   "n": 36
+   "n": 38
   },
   {
    "state": "North Carolina",
-   "n": 27
+   "n": 36
   },
   {
    "state": "Alabama",
-   "n": 24
+   "n": 26
+  },
+  {
+   "state": "Texas",
+   "n": 22
   },
   {
    "state": "Georgia",
-   "n": 6
+   "n": 8
   },
   {
    "state": "Illinois",
    "n": 5
   },
   {
-   "state": "Texas",
+   "state": "Missouri",
    "n": 4
   },
   {
@@ -233,7 +238,7 @@
    "n": 3
   },
   {
-   "state": "Missouri",
+   "state": "Tennessee",
    "n": 3
   },
   {
@@ -254,10 +259,6 @@
   },
   {
    "state": "New Jersey",
-   "n": 1
-  },
-  {
-   "state": "Tennessee",
    "n": 1
   },
   {
