@@ -2,11 +2,11 @@
 
 ## Snapshot
 
-- `data/jobs.json` — **1,341** US postings from 5 employer boards: Ford 360, Stellantis 604, Honda 166, Lucid 174, Forvia 37.
-- 21 states; Michigan 827 (Auburn Hills 491, Dearborn 141), California 182, Ohio 118, Indiana 42.
-- Entry-level flagged `yes`: 106; `no` (senior / 3+ yrs): 643; `unknown`: 592. Internships 71; new-grad programs 14; relocation mentioned 32; pay stated 146.
+- `data/jobs.json` — **1,379** US postings from 6 employer boards: Ford 360, Stellantis 604, Honda 163, Lucid 174, Forvia 37, Toyota 41.
+- 22 states; Michigan 836 (Auburn Hills 491, Dearborn 141), California 183, Ohio 118, Indiana 42.
+- Entry-level flagged `yes`: 106; `no` (senior / 3+ yrs): 660; `unknown`: 613. Internships 71; new-grad programs 14; relocation mentioned 34; pay stated 141.
 - Posted dates 2026-01-29 → 2026-12-25 (older postings dropped at 2026-01-01).
-- Lanes: Quality 346, Manufacturing 277, Design & CAD 173, Vehicle Test 166, Supply Chain 158, Engineering 125, EV & Powertrain 79, Motorsport 17.
+- Lanes: Quality 343, Manufacturing 284, Design & CAD 179, Vehicle Test 166, Supply Chain 155, Engineering 149, EV & Powertrain 86, Motorsport 17.
 
 ## Source audit
 
@@ -19,12 +19,13 @@ Verified with real HTTP calls from this container:
 | Honda | Phenom widgets | `POST https://careers.honda.com/widgets` JSON `ddoKey:"refineSearch", from:N, size:10, …` | 200, totalHits 327. Job URL `https://careers.honda.com/us/en/job/<jobId>/<Title-Slug>` |
 | Lucid | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/lucidmotors/jobs?content=true` | 200, 613 jobs (global). `metadata` carries Employee Class/Division |
 | Forvia (Faurecia) | Phenom apply v2 | `https://jobs.faurecia.com/api/apply/v2/jobs?domain=faurecia.com&start=N&num=10` | 200, count 271 (global; US ~37 after filter) |
+| Toyota (TMNA) | Workday cxs | `POST https://toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/tmna/jobs` {appliedFacets:{},limit:20,offset:N,searchText:""}; detail `GET …/wday/cxs/toyota/tmna<externalPath>` | 200, total 92; detail gives location, startDate, description, externalUrl. Spaced requests (0.8 s) to avoid the 429 |
 
 Blocked or unusable from this IP (2026-12-25/27):
 - **GM** — Workday `generalmotors.wd5.myworkdayjobs.com/wday/cxs/generalmotors/Careers_GM/jobs` → HTTP 429 (Akamai); GM Phenom (`search-careers.gm.com`) → Cloudflare challenge.
 - **Tesla** — `www.tesla.com/cua-api/apps/careers/state` → 403.
 - **Rivian** — `careers.rivian.com` → Cloudflare 403 (and Greenhouse token `rivian` → 404).
-- **Workday suppliers** — Aptiv `aptiv.wd5/APTIV_CAREERS`, BorgWarner `borgwarner.wd5/BorgWarner_Careers`, Adient `adient.wd3/External`, Magna `magna.wd3/Magna`, Toyota `toyota.wd503` → HTTP 429 on the cxs API from this container.
+- **Workday suppliers** — Aptiv `aptiv.wd5/APTIV_CAREERS`, BorgWarner `borgwarner.wd5/BorgWarner_Careers`, Adient `adient.wd3/External`, Magna `magna.wd3/Magna` → HTTP 429 on the cxs API. (Toyota's Workday cxs did answer with throttle-friendly pacing and is included; Nissan `alliance.wd3/nissanjobs` → 429.)
 - **Hyundai** (careers-americas.hyundai.com, HTML-only, 33 jobs), Mercedes-Benz USA, VW Group, BMW — HTML/Phenom pages only, not worth the scrape for the volume.
 - **LinkedIn / Indeed / Glassdoor** — not scrapable. **Adzuna** — API key required (free tier 250 req/day).
 
@@ -40,9 +41,9 @@ Other machine-readable candidates found but not used: Waymo (Greenhouse `waymo`,
 
 ## Checks run (browser, 1440×900 + 390×844)
 
-- Jobs: 1,341 rows; entry sort puts "Engineering Development Program - 2027 Graduates" (Honda, Lincoln AL) first; detail sheet shows location, pay, posted, lane, source, tags, "Open original posting".
-- "Hide experienced roles" → 698 of 1,341.
-- Map: 51 state paths, 1,336 with state (5 Ford "United States" rows have no state); MI darkest at 827; hover/select wired.
+- Jobs: 1,379 rows; entry sort puts "Engineering Development Program - 2027 Graduates" (Honda, Lincoln AL) first; detail sheet shows location, pay, posted, lane, source, tags, "Open original posting".
+- "Hide experienced roles" → 719 of 1,379.
+- Map: 51 state paths, 1,374 with state (5 Ford "United States" rows have no state); MI darkest at 836; hover/select wired.
 - Places: 24 top cities (Auburn Hills 491, Dearborn 141, Newark CA 88 …) + Indiana corridor panel.
 - Timeline: 7-step hiring calendar Dec 2026 → Dec 2027 + 11-item checklist.
 - Mobile 390 px: `scrollWidth === 390` (no horizontal scroll).

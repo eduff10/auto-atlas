@@ -6,7 +6,7 @@ A job-search site for an early-career automotive engineer: Bryson Duff (Purdue M
 
 ## What it does
 
-- **Jobs** — live US postings pulled from five public employer job boards (Ford, Stellantis, Honda, Lucid, Forvia), classified into lanes: Quality, Manufacturing, Vehicle Test, Design & CAD, EV & Powertrain, Supply Chain, Motorsport, Engineering. Filters: state, lane, source, "hide experienced roles", sort by best match (entry-level first), pay, A–Z. Each row opens a detail sheet linking to the original posting.
+- **Jobs** — live US postings pulled from six public employer job boards (Ford, Stellantis, Honda, Lucid, Toyota, Forvia), classified into lanes: Quality, Manufacturing, Vehicle Test, Design & CAD, EV & Powertrain, Supply Chain, Motorsport, Engineering. Filters: state, lane, source, "hide experienced roles", sort by best match (entry-level first), pay, A–Z. Each row opens a detail sheet linking to the original posting.
 - **Map** — US choropleth (Albers projection, AK/HI insets; `data/us_map.json`, 50 KB, no map library) shaded by open postings per state under the map's own lane/source/experience filters. Hover for count + top cities; click to see a state's cities/lanes and "View all jobs".
 - **Places** — cities and states with the most openings + the Indiana auto corridor (SIA in Lafayette, Stellantis Kokomo, Allison/Cummins/Rolls-Royce, GM Fort Wayne, Honda Greensburg, Toyota Princeton, Rivian Normal).
 - **Timeline** — the automotive hiring calendar (Dec 2026 → end of 2027): new-grad program windows, post-holiday req surge, spring fairs, Cat contract end, summer start wave, fall new-grad season — plus a saved checklist.
@@ -23,8 +23,9 @@ A job-search site for an early-career automotive engineer: Bryson Duff (Purdue M
 | Honda | Phenom widgets | `POST careers.honda.com/widgets` (ddoKey=refineSearch, from=N) | 327 reqs |
 | Lucid | Greenhouse | `boards-api.greenhouse.io/v1/boards/lucidmotors/jobs?content=true` | 613 reqs |
 | Forvia (Faurecia) | Phenom apply v2 | `jobs.faurecia.com/api/apply/v2/jobs?domain=faurecia.com&start=N&num=10` | 271 reqs |
+| Toyota | Workday cxs | `POST toyota.wd503.myworkdayjobs.com/wday/cxs/toyota/tmna/jobs` (offset/limit) + detail `/wday/cxs/toyota/tmna<externalPath>` | 92 reqs (TMNA) |
 
-Blocked / skipped from this container (2026-12-25 audit): GM (Workday — HTTP 429 from this IP; Cloudflare on the Phenom site), Tesla (`cua-api` → 403), Rivian (Cloudflare 403), Toyota and Hyundai (bot walls / locale-heavy sites), Mercedes-Benz, VW, BMW (bot walls), LinkedIn / Indeed / Glassdoor (not scrapable), Adzuna (needs an API key). Automotive suppliers that run Workday (Aptiv, BorgWarner, Adient, Magna) also returned 429 from this IP — candidates for another pass from a different IP or through the browser.
+Blocked / skipped from this container (2026-12-25 audit): GM (Workday — HTTP 429 from this IP; Cloudflare on the Phenom site), Tesla (`cua-api` → 403), Rivian (Cloudflare 403), Nissan, Hyundai, Mercedes-Benz, VW, BMW (bot walls / HTML-only), LinkedIn / Indeed / Glassdoor (not scrapable), Adzuna (needs an API key). Automotive suppliers that run Workday (Aptiv, BorgWarner, Adient, Magna) also returned 429 from this IP — candidates for another pass from a different IP or through the browser. Toyota's Workday API did answer from here (with slow, spaced requests).
 
 Filters applied on the way in: US-only locations (non-US and unparseable locations dropped), a title relevance filter (engineering/quality/manufacturing/test/design/EV/motorsport/technician/intern/co-op/etc.), an exclusion list for clearly non-engineering roles (software, finance, HR, sales, service technicians, warehouse…), and postings older than 2026-01-01 dropped.
 
