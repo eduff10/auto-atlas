@@ -1,0 +1,272 @@
+{
+ "generated": "2026-12-27",
+ "audited": "2026-12-27T01:10:19Z",
+ "total": 1341,
+ "bySource": {
+  "Ford": 360,
+  "Stellantis": 604,
+  "Honda": 166,
+  "Lucid": 174,
+  "Forvia": 37
+ },
+ "states": 21,
+ "employers": 5,
+ "withPay": 146,
+ "entryLevel": 106,
+ "specials": [
+  {
+   "name": "Quality",
+   "n": 346
+  },
+  {
+   "name": "Manufacturing",
+   "n": 277
+  },
+  {
+   "name": "Design & CAD",
+   "n": 173
+  },
+  {
+   "name": "Vehicle Test",
+   "n": 166
+  },
+  {
+   "name": "Supply Chain",
+   "n": 158
+  },
+  {
+   "name": "Engineering",
+   "n": 125
+  },
+  {
+   "name": "EV & Powertrain",
+   "n": 79
+  },
+  {
+   "name": "Motorsport",
+   "n": 17
+  }
+ ],
+ "tags": [
+  {
+   "name": "Internship",
+   "n": 71
+  },
+  {
+   "name": "Relocation",
+   "n": 32
+  },
+  {
+   "name": "New-grad program",
+   "n": 14
+  }
+ ],
+ "topCities": [
+  {
+   "city": "Auburn Hills",
+   "state": "MI",
+   "n": 491
+  },
+  {
+   "city": "Dearborn",
+   "state": "MI",
+   "n": 141
+  },
+  {
+   "city": "Newark",
+   "state": "CA",
+   "n": 88
+  },
+  {
+   "city": "Long Beach",
+   "state": "CA",
+   "n": 52
+  },
+  {
+   "city": "Southfield",
+   "state": "MI",
+   "n": 35
+  },
+  {
+   "city": "Allen Park",
+   "state": "MI",
+   "n": 35
+  },
+  {
+   "city": "Raymond",
+   "state": "OH",
+   "n": 32
+  },
+  {
+   "city": "Lincoln",
+   "state": "AL",
+   "n": 30
+  },
+  {
+   "city": "Kokomo",
+   "state": "IN",
+   "n": 29
+  },
+  {
+   "city": "Palo Alto",
+   "state": "CA",
+   "n": 27
+  },
+  {
+   "city": "Marysville",
+   "state": "OH",
+   "n": 25
+  },
+  {
+   "city": "Chelsea",
+   "state": "MI",
+   "n": 24
+  },
+  {
+   "city": "Phoenix",
+   "state": "AZ",
+   "n": 22
+  },
+  {
+   "city": "Louisville",
+   "state": "KY",
+   "n": 20
+  },
+  {
+   "city": "Detroit",
+   "state": "MI",
+   "n": 17
+  },
+  {
+   "city": "Greensboro",
+   "state": "NC",
+   "n": 17
+  },
+  {
+   "city": "Sterling Heights",
+   "state": "MI",
+   "n": 17
+  },
+  {
+   "city": "Casa Grande",
+   "state": "AZ",
+   "n": 16
+  },
+  {
+   "city": "Anna",
+   "state": "OH",
+   "n": 14
+  },
+  {
+   "city": "AUBURN HILLS HQ R&D",
+   "state": "MI",
+   "n": 12
+  },
+  {
+   "city": "Livonia",
+   "state": "MI",
+   "n": 11
+  },
+  {
+   "city": "Toledo",
+   "state": "OH",
+   "n": 11
+  },
+  {
+   "city": "Marshall",
+   "state": "MI",
+   "n": 11
+  },
+  {
+   "city": "Glendale",
+   "state": "KY",
+   "n": 10
+  }
+ ],
+ "stateCounts": [
+  {
+   "state": "Michigan",
+   "n": 827
+  },
+  {
+   "state": "California",
+   "n": 182
+  },
+  {
+   "state": "Ohio",
+   "n": 118
+  },
+  {
+   "state": "Indiana",
+   "n": 42
+  },
+  {
+   "state": "Arizona",
+   "n": 39
+  },
+  {
+   "state": "Kentucky",
+   "n": 36
+  },
+  {
+   "state": "Alabama",
+   "n": 30
+  },
+  {
+   "state": "North Carolina",
+   "n": 28
+  },
+  {
+   "state": "Georgia",
+   "n": 8
+  },
+  {
+   "state": "Illinois",
+   "n": 5
+  },
+  {
+   "state": "Texas",
+   "n": 4
+  },
+  {
+   "state": "Florida",
+   "n": 3
+  },
+  {
+   "state": "Missouri",
+   "n": 3
+  },
+  {
+   "state": "Mississippi",
+   "n": 3
+  },
+  {
+   "state": "New York",
+   "n": 2
+  },
+  {
+   "state": "Colorado",
+   "n": 1
+  },
+  {
+   "state": "Nevada",
+   "n": 1
+  },
+  {
+   "state": "New Jersey",
+   "n": 1
+  },
+  {
+   "state": "Tennessee",
+   "n": 1
+  },
+  {
+   "state": "Pennsylvania",
+   "n": 1
+  },
+  {
+   "state": "Virginia",
+   "n": 1
+  }
+ ]
+}
