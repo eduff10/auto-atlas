@@ -575,12 +575,32 @@ def main():
         log("reusing data/raw/*.json")
     else:
         raw = {}
-        raw["Ford"] = fetch_ford(log)
-        raw["Stellantis"] = fetch_stellantis(log)
-        raw["Honda"] = fetch_honda(log)
-        raw["Lucid"] = fetch_lucid(log)
-        raw["Forvia"] = fetch_forvia(log)
-        raw["Toyota"] = fetch_toyota(log)
+
+        def load(src, fn):
+            # One source returning a 403 (e.g. Forvia) must not kill the whole refresh:
+            # keep the previous raw rows for that employer and log the failure.
+            try:
+                return fn(log)
+            except Exception as e:  # noqa: BLE001
+                prev = DATA / "raw" / f"{src.lower()}.json"
+                n = 0
+                if prev.exists():
+                    try:
+                        prev_rows = json.loads(prev.read_text())
+                        n = len(prev_rows)
+                        log(f"{src}: FETCH FAILED ({e}) -> reusing {n} previous rows")
+                        return prev_rows
+                    except Exception:  # noqa: BLE001
+                        pass
+                log(f"{src}: FETCH FAILED ({e}) -> no previous data, skipped")
+                return []
+
+        raw["Ford"] = load("Ford", fetch_ford)
+        raw["Stellantis"] = load("Stellantis", fetch_stellantis)
+        raw["Honda"] = load("Honda", fetch_honda)
+        raw["Lucid"] = load("Lucid", fetch_lucid)
+        raw["Forvia"] = load("Forvia", fetch_forvia)
+        raw["Toyota"] = load("Toyota", fetch_toyota)
 
         # Workday/Eightfold list rows carry no description; fetch details only for the ones worth keeping.
         ford_keep = []

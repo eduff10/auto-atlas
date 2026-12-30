@@ -1,77 +1,77 @@
 {
- "generated": "2026-12-27",
- "audited": "2026-12-27T01:22:21Z",
- "total": 1379,
+ "generated": "2026-12-30",
+ "audited": "2026-12-30T23:00:00Z",
+ "total": 1187,
  "bySource": {
-  "Ford": 360,
-  "Stellantis": 604,
-  "Honda": 163,
-  "Lucid": 174,
+  "Ford": 347,
+  "Stellantis": 440,
+  "Honda": 155,
+  "Lucid": 172,
   "Forvia": 37,
-  "Toyota": 41
+  "Toyota": 36
  },
  "states": 22,
  "employers": 6,
- "withPay": 141,
- "entryLevel": 106,
+ "withPay": 135,
+ "entryLevel": 95,
  "specials": [
   {
    "name": "Quality",
-   "n": 343
+   "n": 318
   },
   {
    "name": "Manufacturing",
-   "n": 284
+   "n": 265
   },
   {
    "name": "Design & CAD",
-   "n": 179
-  },
-  {
-   "name": "Vehicle Test",
-   "n": 166
+   "n": 143
   },
   {
    "name": "Supply Chain",
-   "n": 155
+   "n": 142
   },
   {
    "name": "Engineering",
-   "n": 149
+   "n": 126
+  },
+  {
+   "name": "Vehicle Test",
+   "n": 115
   },
   {
    "name": "EV & Powertrain",
-   "n": 86
+   "n": 65
   },
   {
    "name": "Motorsport",
-   "n": 17
+   "n": 13
   }
  ],
  "tags": [
   {
    "name": "Internship",
-   "n": 71
+   "n": 61
   },
   {
    "name": "Relocation",
-   "n": 34
+   "n": 27
   },
   {
    "name": "New-grad program",
-   "n": 14
+   "n": 13
   }
  ],
  "topCities": [
   {
    "city": "Auburn Hills",
    "state": "MI",
-   "n": 491
+   "n": 346
   },
   {
    "city": "Dearborn",
    "state": "MI",
-   "n": 141
+   "n": 131
   },
   {
    "city": "Newark",
@@ -81,7 +81,12 @@
   {
    "city": "Long Beach",
    "state": "CA",
-   "n": 52
+   "n": 53
+  },
+  {
+   "city": "Raymond",
+   "state": "OH",
+   "n": 37
   },
   {
    "city": "Southfield",
@@ -91,17 +96,12 @@
   {
    "city": "Allen Park",
    "state": "MI",
-   "n": 35
-  },
-  {
-   "city": "Raymond",
-   "state": "OH",
-   "n": 32
+   "n": 34
   },
   {
    "city": "Kokomo",
    "state": "IN",
-   "n": 29
+   "n": 28
   },
   {
    "city": "Palo Alto",
@@ -109,19 +109,9 @@
    "n": 27
   },
   {
-   "city": "Marysville",
-   "state": "OH",
-   "n": 25
-  },
-  {
    "city": "Lincoln",
    "state": "AL",
-   "n": 25
-  },
-  {
-   "city": "Chelsea",
-   "state": "MI",
-   "n": 24
+   "n": 27
   },
   {
    "city": "Phoenix",
@@ -134,13 +124,18 @@
    "n": 20
   },
   {
-   "city": "Greensboro",
-   "state": "NC",
-   "n": 18
+   "city": "Marysville",
+   "state": "OH",
+   "n": 19
   },
   {
    "city": "Detroit",
    "state": "MI",
+   "n": 17
+  },
+  {
+   "city": "Greensboro",
+   "state": "NC",
    "n": 17
   },
   {
@@ -149,19 +144,14 @@
    "n": 17
   },
   {
-   "city": "Plano",
-   "state": "TX",
-   "n": 17
+   "city": "Casa Grande",
+   "state": "AZ",
+   "n": 16
   },
   {
    "city": "Anna",
    "state": "OH",
-   "n": 16
-  },
-  {
-   "city": "Casa Grande",
-   "state": "AZ",
-   "n": 16
+   "n": 14
   },
   {
    "city": "AUBURN HILLS HQ R&D",
@@ -169,33 +159,43 @@
    "n": 12
   },
   {
-   "city": "Livonia",
-   "state": "MI",
-   "n": 11
+   "city": "Plano",
+   "state": "TX",
+   "n": 12
   },
   {
-   "city": "Toledo",
-   "state": "OH",
-   "n": 11
+   "city": "Livonia",
+   "state": "MI",
+   "n": 10
+  },
+  {
+   "city": "Glendale",
+   "state": "KY",
+   "n": 10
   },
   {
    "city": "Marshall",
    "state": "MI",
-   "n": 11
+   "n": 10
+  },
+  {
+   "city": "Chelsea",
+   "state": "MI",
+   "n": 9
   }
  ],
  "stateCounts": [
   {
    "state": "Michigan",
-   "n": 836
+   "n": 663
   },
   {
    "state": "California",
-   "n": 183
+   "n": 181
   },
   {
    "state": "Ohio",
-   "n": 118
+   "n": 111
   },
   {
    "state": "Indiana",
@@ -211,23 +211,19 @@
   },
   {
    "state": "North Carolina",
-   "n": 36
+   "n": 33
   },
   {
    "state": "Alabama",
-   "n": 26
+   "n": 28
   },
   {
    "state": "Texas",
-   "n": 22
+   "n": 17
   },
   {
    "state": "Georgia",
-   "n": 8
-  },
-  {
-   "state": "Illinois",
-   "n": 5
+   "n": 7
   },
   {
    "state": "Missouri",
@@ -238,11 +234,15 @@
    "n": 3
   },
   {
+   "state": "Mississippi",
+   "n": 3
+  },
+  {
    "state": "Tennessee",
    "n": 3
   },
   {
-   "state": "Mississippi",
+   "state": "Illinois",
    "n": 3
   },
   {
