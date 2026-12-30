@@ -1,43 +1,43 @@
 {
  "generated": "2026-12-30",
- "audited": "2026-12-30T23:00:00Z",
- "total": 1187,
+ "audited": "2026-12-30T23:07:09Z",
+ "total": 1186,
  "bySource": {
   "Ford": 347,
   "Stellantis": 440,
-  "Honda": 155,
+  "Honda": 154,
   "Lucid": 172,
   "Forvia": 37,
   "Toyota": 36
  },
  "states": 22,
  "employers": 6,
- "withPay": 135,
+ "withPay": 133,
  "entryLevel": 95,
  "specials": [
   {
    "name": "Quality",
-   "n": 318
+   "n": 317
   },
   {
    "name": "Manufacturing",
-   "n": 265
-  },
-  {
-   "name": "Design & CAD",
-   "n": 143
+   "n": 267
   },
   {
    "name": "Supply Chain",
+   "n": 143
+  },
+  {
+   "name": "Design & CAD",
    "n": 142
   },
   {
    "name": "Engineering",
-   "n": 126
+   "n": 124
   },
   {
    "name": "Vehicle Test",
-   "n": 115
+   "n": 113
   },
   {
    "name": "EV & Powertrain",
@@ -45,7 +45,7 @@
   },
   {
    "name": "Motorsport",
-   "n": 13
+   "n": 15
   }
  ],
  "tags": [
@@ -55,7 +55,7 @@
   },
   {
    "name": "Relocation",
-   "n": 27
+   "n": 24
   },
   {
    "name": "New-grad program",
@@ -84,11 +84,6 @@
    "n": 53
   },
   {
-   "city": "Raymond",
-   "state": "OH",
-   "n": 37
-  },
-  {
    "city": "Southfield",
    "state": "MI",
    "n": 35
@@ -97,6 +92,11 @@
    "city": "Allen Park",
    "state": "MI",
    "n": 34
+  },
+  {
+   "city": "Raymond",
+   "state": "OH",
+   "n": 33
   },
   {
    "city": "Kokomo",
@@ -111,7 +111,7 @@
   {
    "city": "Lincoln",
    "state": "AL",
-   "n": 27
+   "n": 25
   },
   {
    "city": "Phoenix",
@@ -129,13 +129,13 @@
    "n": 19
   },
   {
-   "city": "Detroit",
-   "state": "MI",
-   "n": 17
-  },
-  {
    "city": "Greensboro",
    "state": "NC",
+   "n": 18
+  },
+  {
+   "city": "Detroit",
+   "state": "MI",
    "n": 17
   },
   {
@@ -151,7 +151,7 @@
   {
    "city": "Anna",
    "state": "OH",
-   "n": 14
+   "n": 12
   },
   {
    "city": "AUBURN HILLS HQ R&D",
@@ -191,11 +191,11 @@
   },
   {
    "state": "California",
-   "n": 181
+   "n": 184
   },
   {
    "state": "Ohio",
-   "n": 111
+   "n": 106
   },
   {
    "state": "Indiana",
@@ -211,11 +211,11 @@
   },
   {
    "state": "North Carolina",
-   "n": 33
+   "n": 35
   },
   {
    "state": "Alabama",
-   "n": 28
+   "n": 26
   },
   {
    "state": "Texas",
@@ -223,7 +223,7 @@
   },
   {
    "state": "Georgia",
-   "n": 7
+   "n": 8
   },
   {
    "state": "Missouri",
@@ -234,11 +234,11 @@
    "n": 3
   },
   {
-   "state": "Mississippi",
+   "state": "Tennessee",
    "n": 3
   },
   {
-   "state": "Tennessee",
+   "state": "Mississippi",
    "n": 3
   },
   {
